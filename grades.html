@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرجات والتقارير - نظام المدرسة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e3a8a',
+            secondary: '#3b82f6',
+            neutralLight: '#f9fafb',
+            neutralDark: '#020617'
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Chart.js للرسوم البيانية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Cairo', sans-serif; }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .sidebar-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .sidebar-hover:hover { transform: translateX(-8px) scale(1.02); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-card { animation: float 6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-neutralDark via-primary to-neutralDark min-h-screen text-white overflow-x-hidden">
+
+  <!-- خلفية متحركة -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute inset-0">
+      <div class="w-2 h-2 bg-primary/30 rounded-full animate-pulse absolute top-20 right-20"></div>
+      <div class="w-4 h-4 bg-secondary/30 rounded-full animate-pulse absolute top-1/2 left-10 animate-delay-1000"></div>
+      <div class="w-3 h-3 bg-secondary/40 rounded-full animate-bounce absolute bottom-32 right-32"></div>
+      <div class="w-6 h-6 bg-primary/30 rounded-full animate-ping absolute top-80 left-1/4 animate-delay-2000"></div>
+    </div>
+  </div>
+
+  <!-- الشريط الجانبي -->
+  <aside class="fixed inset-y-0 right-0 z-50 w-72 bg-neutralDark/80 backdrop-blur-xl border-l border-white/10 shadow-2xl sidebar-hover">
+    <div class="p-8 h-full flex flex-col">
+      <!-- شعار -->
+      <div class="flex items-center space-x-3 space-x-reverse mb-10 pb-8 border-b border-white/10">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-chart-line text-white text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">الدرجات والتقارير</h1>
+          <p class="text-white/60 text-sm">نظام إدارة المدرسة</p>
+        </div>
+      </div>
+
+      <!-- القائمة -->
+      <nav class="space-y-1 mb-8 flex-1">
+        <a href="index.html#dashboard" class="menu-item">
+          <i class="fas fa-tachometer-alt text-secondary"></i>
+          <span>لوحة التحكم الرئيسية</span>
+        </a>
+        <a href="index.html#students" class="menu-item">
+          <i class="fas fa-users text-secondary"></i>
+          <span>إدارة الطلاب</span>
+        </a>
+        <a href="teacher.html" class="menu-item">
+          <i class="fas fa-chalkboard-teacher text-secondary"></i>
+          <span>إدارة المعلمين</span>
+        </a>
+        <a href="schedule.html" class="menu-item">
+          <i class="fas fa-calendar-week text-secondary"></i>
+          <span>الجداول الدراسية</span>
+        </a>
+        <a href="grades.html" class="menu-item active">
+          <i class="fas fa-chart-bar text-secondary"></i>
+          <span>الدرجات والتقويم</span>
+        </a>
+      </nav>
+
+      <!-- أسفل الشريط -->
+      <div class="border-t border-white/10 pt-6 space-y-1">
+        <a href="index.html#settings" class="menu-item">
+          <i class="fas fa-cog text-secondary"></i>
+          <span>إعدادات النظام</span>
+        </a>
+        <a href="#logout" class="menu-item bg-primary/20 hover:bg-primary/30 border-r-4 border-primary">
+          <i class="fas fa-sign-out-alt text-secondary"></i>
+          <span>خروج</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="mr-72 p-10">
+    <!-- هيدر -->
+    <header class="glass-effect rounded-3xl p-8 mb-10 shadow-2xl floating-card">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-black bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent mb-2">
+            صفحة الدرجات والتقارير والتحليلات
+          </h1>
+          <p class="text-white/70 text-sm md:text-base">
+            متابعة أداء الطلاب، تحليل النتائج، استعراض الرسوم البيانية، وتقويم الاختبارات.
+          </p>
+        </div>
+        <div class="flex items-center space-x-4 space-x-reverse">
+          <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-3xl flex items-center justify-center shadow-2xl">
+            <i class="fas fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <div class="text-right">
+            <p class="text-white font-semibold text-sm md:text-base">مسؤول التقويم والدرجات</p>
+            <p class="text-white/60 text-xs">إدارة نتائج الطلاب وتحليلها</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- فلاتر عامة -->
+    <section class="glass-effect rounded-3xl p-6 mb-10 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white">اختيار الصف / الفصل / المادة</h2>
+          <p class="text-white/60 text-sm mt-1">حدد نطاق البيانات لعرض الدرجات والتقارير بشكل دقيق.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
+          <select id="gradeFilter"
+                  class="rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <option class="bg-neutralDark" value="10A">الصف العاشر - شعبة (أ)</option>
+            <option class="bg-neutralDark" value="11A">الصف الحادي عشر - شعبة (أ)</option>
+            <option class="bg-neutralDark" value="12A">الصف الثاني عشر - شعبة (أ)</option>
+          </select>
+          <select id="subjectFilterGrades"
+                  class="rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <option class="bg-neutralDark" value="">كل المواد</option>
+            <option class="bg-neutralDark" value="math">رياضيات</option>
+            <option class="bg-neutralDark" value="arabic">لغة عربية</option>
+            <option class="bg-neutralDark" value="english">لغة إنجليزية</option>
+            <option class="bg-neutralDark" value="science">علوم</option>
+          </select>
+          <button id="refreshAnalytics"
+                  class="px-4 py-2 rounded-2xl bg-secondary hover:bg-secondary/80 text-sm font-semibold flex items-center gap-2 text-neutralDark">
+            <i class="fas fa-sync-alt text-xs"></i>
+            <span>تحديث التحليلات</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقات إحصائية + رسوم -->
+    <section class="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-10">
+      <!-- بطاقات -->
+      <div class="space-y-4 xl:col-span-1">
+        <div class="glass-effect rounded-3xl p-5 shadow-2xl">
+          <p class="text-white/60 text-xs mb-1">متوسط الدرجات للصف</p>
+          <p class="text-3xl font-black text-secondary" id="avgGradeCard">92.5%</p>
+          <p class="text-white/50 text-xs mt-1">مقارنة بالشهر السابق: <span class="text-secondary font-semibold">+2.3%</span></p>
+        </div>
+        <div class="glass-effect rounded-3xl p-5 shadow-2xl">
+          <p class="text-white/60 text-xs mb-1">نسبة النجاح</p>
+          <p class="text-3xl font-black text-secondary" id="passRateCard">96%</p>
+          <p class="text-white/50 text-xs mt-1">عدد الطلاب المتعثرين: <span class="text-secondary font-semibold" id="lowCountCard">3</span></p>
+        </div>
+        <div class="glass-effect rounded-3xl p-5 shadow-2xl">
+          <p class="text-white/60 text-xs mb-1">أفضل مادة</p>
+          <p class="text-lg font-semibold text-white" id="bestSubjectCard">رياضيات</p>
+          <p class="text-white/50 text-xs mt-1">متوسط المادة: <span class="text-secondary font-semibold" id="bestSubjectAvg">95%</span></p>
+        </div>
+        <div class="glass-effect rounded-3xl p-5 shadow-2xl">
+          <p class="text-white/60 text-xs mb-1">أكثر مادة تحتاج دعم</p>
+          <p class="text-lg font-semibold text-white" id="weakSubjectCard">علوم</p>
+          <p class="text-white/50 text-xs mt-1">متوسط المادة: <span class="text-secondary font-semibold" id="weakSubjectAvg">78%</span></p>
+        </div>
+      </div>
+
+      <!-- الرسوم البيانية -->
+      <div class="glass-effect rounded-3xl p-5 shadow-2xl xl:col-span-2">
+        <h3 class="text-lg font-bold text-white mb-4">منحنيات الأداء حسب الأشهر والمواد</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white/5 rounded-2xl p-4">
+            <p class="text-white/70 text-xs mb-2">متوسط الدرجات الشهرية</p>
+            anvas id="monthlyAverageChart" height="160"></canvas>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4">
+            <p class="text-white/70 text-xs mb-2">مقارنة المواد (متوسط درجات)</p>
+            anvas id="subjectCompareChart" height="160"></canvas>
+          </div>
+        </div>
+        <p class="text-white/40 text-[11px] mt-3">
+          * يمكن استبدال البيانات الوهمية ببيانات حقيقية عبر استعلامات من قاعدة البيانات أو API.[web:25][web:86]
+        </p>
+      </div>
+    </section>
+
+    <!-- جدول الدرجات + تقويم بسيط -->
+    <section class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+      <!-- جدول الدرجات -->
+      <div class="glass-effect rounded-3xl p-6 shadow-2xl xl:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-bold text-white">سجل درجات الطلاب</h3>
+          <span class="text-white/60 text-sm" id="gradesCountLabel">عدد السجلات: 0</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs md:text-sm text-right">
+            <thead>
+              <tr class="border-b border-white/10 text-white/60">
+                <th class="py-2">اسم الطالب</th>
+                <th class="py-2">المادة</th>
+                <th class="py-2">نوع التقييم</th>
+                <th class="py-2">الدرجة</th>
+                <th class="py-2">التاريخ</th>
+                <th class="py-2">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="gradesTable" class="divide-y divide-white/5">
+              <!-- ديناميكي -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- تقويم بسيط للاختبارات -->
+      <div class="glass-effect rounded-3xl p-6 shadow-2xl">
+        <h3 class="text-xl font-bold text-white mb-2">التقويم الأكاديمي (اختبارات / مهام)</h3>
+        <p class="text-white/60 text-xs mb-4">عرض مبسط لمواعيد الاختبارات والتسليمات القادمة.</p>
+        <div class="bg-white/5 rounded-2xl p-4 mb-4">
+          <p class="text-white/70 text-xs mb-2" id="currentMonthLabel">ديسمبر 2025</p>
+          <div class="grid grid-cols-7 gap-1 text-[10px] md:text-xs text-center text-white/70">
+            <div>ح</div><div>ن</div><div>ث</div><div>ر</div><div>خ</div><div>ج</div><div>س</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1 mt-2 text-[10px] md:text-xs text-center" id="calendarDays">
+            <!-- أيام الشهر ديناميكي -->
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-2 text-sm">قائمة الأحداث القادمة</h4>
+          <ul class="text-white/70 text-xs space-y-1" id="calendarEventsList">
+            <!-- ديناميكي من examsData نفسها (يمكن مشاركتها مع schedule.html) -->
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ستايل القائمة
+    const menuItemStyle = `
+      .menu-item {
+          display: flex;
+          align-items: center;
+          padding: 14px 20px;
+          margin-bottom: 8px;
+          border-radius: 16px;
+          color: rgba(255,255,255,0.8);
+          font-weight: 500;
+          transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+          border-right: 4px solid transparent;
+          position: relative;
+          overflow: hidden;
+      }
+      .menu-item::before {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 0;
+          height: 100%;
+          width: 0;
+          background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+          transition: width 0.6s;
+      }
+      .menu-item:hover {
+          background: rgba(255,255,255,0.12);
+          color: white;
+          transform: translateX(-8px);
+          border-right-color: #3b82f6;
+      }
+      .menu-item:hover::before {
+          width: 100%;
+      }
+      .menu-item.active {
+          background: rgba(59,130,246,0.25);
+          color: white;
+          border-right-color: #3b82f6;
+      }
+      .menu-item i {
+          width: 24px;
+          margin-left: 16px;
+          transition: transform 0.3s ease;
+      }
+      .menu-item:hover i {
+          transform: scale(1.2);
+      }
+    `;
+    const style = document.createElement('style');
+    style.textContent = menuItemStyle;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.glass-effect').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          el.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translateY(0) scale(1)';
+        });
+      });
+    });
+
+    // بيانات درجات نموذجية (يمكن استبدالها ببيانات من API)
+    const gradesData = [
+      { name: 'محمد أحمد', subject: 'رياضيات', subjectKey: 'math', type: 'اختبار فصلي', score: 95, date: '2025-11-20', status: 'ناجح' },
+      { name: 'محمد أحمد', subject: 'علوم', subjectKey: 'science', type: 'اختبار قصير', score: 82, date: '2025-11-15', status: 'ناجح' },
+      { name: 'سارة علي', subject: 'إنجليزي', subjectKey: 'english', type: 'اختبار نهائي', score: 89, date: '2025-11-25', status: 'ناجح' },
+      { name: 'خالد يوسف', subject: 'علوم', subjectKey: 'science', type: 'اختبار فصلي', score: 74, date: '2025-11-18', status: 'متعثر' },
+      { name: 'آية محمود', subject: 'لغة عربية', subjectKey: 'arabic', type: 'اختبار فصلي', score: 93, date: '2025-11-19', status: 'ناجح' },
+    ];
+
+    function renderGradesTable() {
+      const tbody = document.getElementById('gradesTable');
+      const subjectFilter = document.getElementById('subjectFilterGrades').value || '';
+      const label = document.getElementById('gradesCountLabel');
+      let filtered = [...gradesData];
+
+      if (subjectFilter) {
+        filtered = filtered.filter(g => g.subjectKey === subjectFilter);
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/5 transition';
+        tr.innerHTML = `
+          <td class="py-2 font-semibold">${row.name}</td>
+          <td class="py-2 text-white/70">${row.subject}</td>
+          <td class="py-2 text-white/70">${row.type}</td>
+          <td class="py-2">
+            <span class="px-3 py-1 rounded-full bg-primary/20 text-secondary font-semibold text-xs">
+              ${row.score}%
+            </span>
+          </td>
+          <td class="py-2 text-white/70">${row.date}</td>
+          <td class="py-2">
+            <span class="px-3 py-1 rounded-full ${row.status === 'ناجح' ? 'bg-primary/15 text-secondary' : 'bg-white/5 text-red-300'} text-xs">
+              ${row.status}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      label.textContent = 'عدد السجلات: ' + filtered.length;
+    }
+
+    document.getElementById('subjectFilterGrades')?.addEventListener('change', () => {
+      renderGradesTable();
+      updateAnalyticsCards();
+      updateCharts();
+    });
+
+    // Analytics cards (من بيانات gradesData الوهمية)
+    function updateAnalyticsCards() {
+      const scores = gradesData.map(g => g.score);
+      const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+      document.getElementById('avgGradeCard').textContent = avg.toFixed(1) + '%';
+
+      const passed = gradesData.filter(g => g.score >= 50).length;
+      const passRate = (passed / gradesData.length) * 100;
+      document.getElementById('passRateCard').textContent = passRate.toFixed(0) + '%';
+
+      const low = gradesData.filter(g => g.score < 60).length;
+      document.getElementById('lowCountCard').textContent = low;
+
+      // متوسط لكل مادة
+      const bySub = {};
+      gradesData.forEach(g => {
+        if (!bySub[g.subject]) bySub[g.subject] = [];
+        bySub[g.subject].push(g.score);
+      });
+      const subAvgs = Object.entries(bySub).map(([s, arr]) => ({
+        subject: s,
+        avg: arr.reduce((a, b) => a + b, 0) / arr.length
+      }));
+      subAvgs.sort((a, b) => b.avg - a.avg);
+
+      if (subAvgs.length) {
+        document.getElementById('bestSubjectCard').textContent = subAvgs[0].subject;
+        document.getElementById('bestSubjectAvg').textContent = subAvgs[0].avg.toFixed(1) + '%';
+      }
+      if (subAvgs.length > 1) {
+        const last = subAvgs[subAvgs.length - 1];
+        document.getElementById('weakSubjectCard').textContent = last.subject;
+        document.getElementById('weakSubjectAvg').textContent = last.avg.toFixed(1) + '%';
+      }
+    }
+
+    // Charts باستخدام Chart.js (بيانات نموذجية)
+    let monthlyChart, subjectChart;
+
+    function initCharts() {
+      const monthlyCtx = document.getElementById('monthlyAverageChart').getContext('2d');
+      const subjectCtx = document.getElementById('subjectCompareChart').getContext('2d');
+
+      monthlyChart = new Chart(monthlyCtx, {
+        type: 'line',
+        data: {
+          labels: ['سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+          datasets: [{
+            label: 'متوسط الدرجات',
+            data: [88, 90, 92.5, 93],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59,130,246,0.2)',
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          plugins: { legend: { labels: { color: 'white' } } },
+          scales: {
+            x: { ticks: { color: 'rgba(255,255,255,0.7)' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+            y: { ticks: { color: 'rgba(255,255,255,0.7)' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+          }
+        }
+      });
+
+      subjectChart = new Chart(subjectCtx, {
+        type: 'bar',
+        data: {
+          labels: ['رياضيات', 'لغة عربية', 'إنجليزي', 'علوم'],
+          datasets: [{
+            label: 'متوسط المادة',
+            data: [95, 90, 88, 78],
+            backgroundColor: ['#3b82f6', '#60a5fa', '#1d4ed8', '#1e40af']
+          }]
+        },
+        options: {
+          plugins: { legend: { labels: { color: 'white' } } },
+          scales: {
+            x: { ticks: { color: 'rgba(255,255,255,0.7)' }, grid: { display: false } },
+            y: { ticks: { color: 'rgba(255,255,255,0.7)' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+          }
+        }
+      });
+    }
+
+    function updateCharts() {
+      if (!monthlyChart || !subjectChart) return;
+      // هنا يمكن تحديث البيانات ديناميكياً حسب الفلاتر
+      monthlyChart.update();
+      subjectChart.update();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGradesTable();
+      updateAnalyticsCards();
+      initCharts();
+    });
+
+    document.getElementById('refreshAnalytics')?.addEventListener('click', () => {
+      // في المستقبل هنا تستدعي API وتحدث البيانات
+      updateAnalyticsCards();
+      updateCharts();
+    });
+
+    // تقويم بسيط (بدون مكتبة خارجية)
+    function buildCalendar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 0-11
+      const monthLabel = now.toLocaleString('ar-EG', { month: 'long', year: 'numeric' });
+      document.getElementById('currentMonthLabel').textContent = monthLabel;
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const startWeekDay = (firstDay.getDay() + 6) % 7; // تحويل لـ (السبت آخر شيء) حسب التخطيط
+      const daysContainer = document.getElementById('calendarDays');
+      daysContainer.innerHTML = '';
+
+      // فراغات البداية
+      for (let i = 0; i < startWeekDay; i++) {
+        const div = document.createElement('div');
+        div.className = 'py-1 text-xs text-white/20';
+        div.textContent = '';
+        daysContainer.appendChild(div);
+      }
+
+      // الأيام
+      for (let d = 1; d <= lastDay.getDate(); d++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const div = document.createElement('div');
+        const hasEvent = examsDataCalendar.some(e => e.date === dateStr);
+        div.className =
+          'py-1 rounded-lg text-xs cursor-default ' +
+          (hasEvent ? 'bg-secondary/30 text-white font-semibold' : 'text-white/70 hover:bg-white/10');
+        div.textContent = d;
+        daysContainer.appendChild(div);
+      }
+
+      const list = document.getElementById('calendarEventsList');
+      list.innerHTML = '';
+      examsDataCalendar.forEach(e => {
+        const li = document.createElement('li');
+        li.textContent = `${e.date} - ${e.subject} (${e.typeLabel})`;
+        list.appendChild(li);
+      });
+    }
+
+    // نفس فكرة examsData لكن مختصرة للتقويم
+    const examsDataCalendar = [
+      { subject: 'رياضيات', type: 'mid', typeLabel: 'اختبار فصلي', date: '2025-12-10' },
+      { subject: 'علوم', type: 'final', typeLabel: 'اختبار نهائي', date: '2025-12-25' },
+      { subject: 'لغة عربية', type: 'quiz', typeLabel: 'اختبار قصير', date: '2025-12-05' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', buildCalendar);
+  </script>
+</body>
+</html>

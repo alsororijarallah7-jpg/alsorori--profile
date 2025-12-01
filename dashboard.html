@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم الشخصية - جارالله السروري</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            main: '#1565c0',  // أزرق رئيسي
+            light: '#e3f2fd', // أزرق فاتح جداً للخلفية إن احتجته
+            head: '#ffffff',  // أبيض
+          },
+          boxShadow: {
+            card: '0 4px 20px rgba(21,101,192,0.18)',
+          },
+          borderRadius: {
+            card: '18px',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            fadeUp: 'fadeUp .6s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-main">
+
+  <!-- غلاف الداشبورد -->
+  <div class="min-h-screen flex">
+
+    <!-- الشريط الجانبي (أبيض بالكامل) -->
+    <aside class="w-64 bg-head text-main flex flex-col border-l border-main/10">
+      <!-- البروفايل -->
+      <div class="px-5 py-6 border-b border-main/10 flex items-center gap-3">
+        <img src="img/man.png" alt="صورة شخصية"
+             class="w-14 h-14 rounded-full object-cover border-2 border-main" />
+        <div>
+          <h2 class="font-bold text-main text-sm">جارالله أحمد السروري</h2>
+          <p class="text-xs text-main/70">مطور واجهات ويب</p>
+        </div>
+      </div>
+
+      <!-- القائمة -->
+      <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
+        <a href="#overview"
+           class="flex items-center justify-between px-3 py-2 rounded-lg bg-main text-head font-bold">
+          نظرة عامة
+        </a>
+        <a href="#skills"
+           class="block px-3 py-2 rounded-lg hover:bg-main/10">
+          المهارات
+        </a>
+        <a href="#experience"
+           class="block px-3 py-2 rounded-lg hover:bg-main/10">
+          الخبرات
+        </a>
+        <a href="#education"
+           class="block px-3 py-2 rounded-lg hover:bg-main/10">
+          التعليم
+        </a>
+        <a href="#hobbies"
+           class="block px-3 py-2 rounded-lg hover:bg-main/10">
+          الهوايات
+        </a>
+      </nav>
+
+      <!-- زر الرجوع -->
+      <div class="px-4 py-4 border-t border-main/10 text-xs">
+        <a href="profale.html"
+           class="block w-full text-center bg-main text-head font-bold py-2 rounded-full hover:bg-head hover:text-main border border-main transition">
+          العودة إلى الموقع
+        </a>
+      </div>
+    </aside>
+
+    <!-- محتوى الداشبورد (خلفية زرقاء، كروت بيضاء) -->
+    <main class="flex-1 bg-main">
+      <!-- التوب بار (أبيض بسيط) -->
+      <header class="w-full bg-head border-b border-main/10 px-4 md:px-8 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-main font-bold text-lg md:text-xl">لوحة التحكم الشخصية</h1>
+          <p class="text-xs md:text-sm text-main/70">نظرة سريعة على بيانات سيرتك الذاتية.</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end text-xs text-main">
+          <span>البريد: jarallah@example.com</span>
+          <span>الهاتف: 778362696</span>
+        </div>
+      </header>
+
+      <!-- محتوى البطاقات فوق خلفية زرقاء -->
+      <div class="p-4 md:p-8 space-y-6">
+
+        <!-- نظرة عامة -->
+        <section id="overview" class="grid grid-cols-1 md:grid-cols-3 gap-4 animate-fadeUp">
+          <div class="bg-head rounded-card shadow-card p-4 border border-main/10">
+            <p class="text-xs text-main/70 mb-1">العمر</p>
+            <p class="text-2xl font-bold text-main">22</p>
+            <p class="text-[11px] text-main/70 mt-1">سنة</p>
+          </div>
+
+          <div class="bg-head rounded-card shadow-card p-4 border border-main/10">
+            <p class="text-xs text-main/70 mb-1">المدينة</p>
+            <p class="text-lg font-bold text-main">صنعاء</p>
+            <p class="text-[11px] text-main/70 mt-1">الجمهورية اليمنية</p>
+          </div>
+
+          <div class="bg-head rounded-card shadow-card p-4 border border-main/10">
+            <p class="text-xs text-main/70 mb-1">التخصص</p>
+            <p class="text-lg font-bold text-main">تقنية معلومات</p>
+            <p class="text-[11px] text-main/70 mt-1">بكالوريوس - جامعة الرازي 2025</p>
+          </div>
+        </section>
+
+        <!-- التعليم والملخص -->
+        <section id="education"
+                 class="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeUp">
+          <div class="bg-head rounded-card shadow-card p-5 border border-main/10">
+            <h2 class="text-main font-bold mb-3 text-sm border-b border-main/20 pb-1">
+              ملخص شخصي
+            </h2>
+            <p class="text-xs leading-relaxed text-main/90">
+              مطوّر واجهات ويب شغوف بتصميم وبناء تجارب استخدام عصرية،
+              مستخدمًا HTML, CSS و Tailwind، مع تركيز على البساطة، الجمالية،
+              وسهولة الاستخدام.
+            </p>
+          </div>
+
+          <div class="bg-head rounded-card shadow-card p-5 border border-main/10">
+            <h2 class="text-main font-bold mb-3 text-sm border-b border-main/20 pb-1">
+              التعليم
+            </h2>
+            <ul class="text-xs space-y-2 text-main/90">
+              <li>
+                <span class="font-bold">بكالوريوس تقنية معلومات</span> — جامعة الرازي — 2025
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- المهارات -->
+        <section id="skills"
+                 class="bg-head rounded-card shadow-card p-5 border border-main/10 animate-fadeUp">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-main font-bold text-sm border-b border-main/20 pb-1">
+              المهارات التقنية
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-main">
+            <div class="border border-main/20 rounded-lg px-3 py-2">
+              <p class="font-bold text-main mb-1">HTML &amp; CSS</p>
+              <div class="w-full bg-main/10 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 bg-main w-[90%]"></div>
+              </div>
+              <p class="text-[11px] mt-1 text-main/70">مستوى متقدم</p>
+            </div>
+
+            <div class="border border-main/20 rounded-lg px-3 py-2">
+              <p class="font-bold text-main mb-1">JavaScript (أساسيات)</p>
+              <div class="w-full bg-main/10 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 bg-main w-[60%]"></div>
+              </div>
+              <p class="text-[11px] mt-1 text-main/70">مستوى متوسط</p>
+            </div>
+
+            <div class="border border-main/20 rounded-lg px-3 py-2">
+              <p class="font-bold text-main mb-1">تصميم واجهات ويب</p>
+              <div class="w-full bg-main/10 rounded-full h-1.5 overflow-hidden">
+                <div class="h-1.5 bg-main w-[80%]"></div>
+              </div>
+              <p class="text-[11px] mt-1 text-main/70">خبرة في تصميم مواقع شخصية</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- الخبرات والهوايات -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeUp">
+          <div id="experience"
+               class="bg-head rounded-card shadow-card p-5 border border-main/10">
+            <h2 class="text-main font-bold mb-3 text-sm border-b border-main/20 pb-1">
+              الخبرات العملية
+            </h2>
+            <ul class="text-xs space-y-2 text-main/90 list-disc list-inside">
+              <li>تدريب في شركة تصميم مواقع لمدة 3 أشهر.</li>
+              <li>بناء صفحات ويب شخصية وتطوير واجهات بسيطة.</li>
+            </ul>
+          </div>
+
+          <div id="hobbies"
+               class="bg-head rounded-card shadow-card p-5 border border-main/10">
+            <h2 class="text-main font-bold mb-3 text-sm border-b border-main/20 pb-1">
+              الهوايات
+            </h2>
+            <ul class="text-xs space-y-2 text-main/90 list-disc list-inside">
+              <li>البرمجة.</li>
+              <li>التصميم.</li>
+              <li>القراءة.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- فوتر -->
+        <footer class="text-[11px] text-head/80 text-center pt-4 pb-6">
+          © 2025 — لوحة معلومات شخصية مصممة بواسطة جارالله أحمد السروري
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

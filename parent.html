@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أولياء الأمور ورسائلهم - نظام المدرسة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e3a8a',
+            secondary: '#3b82f6',
+            neutralLight: '#f9fafb',
+            neutralDark: '#020617'
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Cairo', sans-serif; }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .sidebar-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .sidebar-hover:hover { transform: translateX(-8px) scale(1.02); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-card { animation: float 6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-neutralDark via-primary to-neutralDark min-h-screen text-white overflow-x-hidden">
+
+  <!-- خلفية متحركة -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute inset-0">
+      <div class="w-2 h-2 bg-primary/30 rounded-full animate-pulse absolute top-20 right-20"></div>
+      <div class="w-4 h-4 bg-secondary/30 rounded-full animate-pulse absolute top-1/2 left-10 animate-delay-1000"></div>
+      <div class="w-3 h-3 bg-secondary/40 rounded-full animate-bounce absolute bottom-32 right-32"></div>
+      <div class="w-6 h-6 bg-primary/30 rounded-full animate-ping absolute top-80 left-1/4 animate-delay-2000"></div>
+    </div>
+  </div>
+
+  <!-- الشريط الجانبي -->
+  <aside class="fixed inset-y-0 right-0 z-50 w-72 bg-neutralDark/80 backdrop-blur-xl border-l border-white/10 shadow-2xl sidebar-hover">
+    <div class="p-8 h-full flex flex-col">
+      <!-- شعار -->
+      <div class="flex items-center space-x-3 space-x-reverse mb-10 pb-8 border-b border-white/10">
+        <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-user-friends text-white text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">أولياء الأمور</h1>
+          <p class="text-white/60 text-sm">نظام إدارة المدرسة</p>
+        </div>
+      </div>
+
+      <!-- القائمة -->
+      <nav class="space-y-1 mb-8 flex-1">
+        <a href="index.html#dashboard" class="menu-item">
+          <i class="fas fa-tachometer-alt text-secondary"></i>
+          <span>لوحة التحكم الرئيسية</span>
+        </a>
+        <a href="index.html#students" class="menu-item">
+          <i class="fas fa-users text-secondary"></i>
+          <span>إدارة الطلاب</span>
+        </a>
+        <a href="teacher.html" class="menu-item">
+          <i class="fas fa-chalkboard-teacher text-secondary"></i>
+          <span>إدارة المعلمين</span>
+        </a>
+        <a href="schedule.html" class="menu-item">
+          <i class="fas fa-calendar-week text-secondary"></i>
+          <span>الجداول الدراسية</span>
+        </a>
+        <a href="parent.html" class="menu-item active">
+          <i class="fas fa-user-friends text-secondary"></i>
+          <span>أولياء الأمور ورسائلهم</span>
+        </a>
+      </nav>
+
+      <!-- أسفل الشريط -->
+      <div class="border-t border-white/10 pt-6 space-y-1">
+        <a href="index.html#settings" class="menu-item">
+          <i class="fas fa-cog text-secondary"></i>
+          <span>إعدادات النظام</span>
+        </a>
+        <a href="#logout" class="menu-item bg-primary/20 hover:bg-primary/30 border-r-4 border-primary">
+          <i class="fas fa-sign-out-alt text-secondary"></i>
+          <span>خروج</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="mr-72 p-10">
+    <!-- هيدر -->
+    <header class="glass-effect rounded-3xl p-8 mb-10 shadow-2xl floating-card">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-black bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent mb-2">
+            إدارة أولياء الأمور ورسائلهم
+          </h1>
+          <p class="text-white/70 text-sm md:text-base">
+            عرض بيانات أولياء الأمور، عدد الأبناء، رسائلهم، ومتابعة الردود من واجهة واحدة.
+          </p>
+        </div>
+        <div class="flex items-center space-x-4 space-x-reverse">
+          <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-3xl flex items-center justify-center shadow-2xl">
+            <i class="fas fa-comments text-white text-xl"></i>
+          </div>
+          <div class="text-right">
+            <p class="text-white font-semibold text-sm md:text-base">مركز تواصل أولياء الأمور</p>
+            <p class="text-white/60 text-xs">استقبال الرسائل والرد عليها</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- قسم أولياء الأمور + الرسائل -->
+    <section class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+      <!-- قائمة أولياء الأمور -->
+      <div class="glass-effect rounded-3xl p-6 shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-white">أولياء الأمور</h2>
+          <span class="text-white/60 text-xs" id="parentsCountLabel">عدد أولياء الأمور: 0</span>
+        </div>
+        <div class="mb-3">
+          <input type="text" id="parentSearch"
+                 class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-xs text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                 placeholder="ابحث بالاسم أو رقم الهاتف...">
+        </div>
+        <div id="parentsList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+          <!-- عناصر أولياء الأمور -->
+        </div>
+      </div>
+
+      <!-- رسائل أولياء الأمور -->
+      <div class="glass-effect rounded-3xl p-6 shadow-2xl xl:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">رسائل أولياء الأمور</h2>
+            <p class="text-white/60 text-xs mt-1">اختر ولي أمر من القائمة لعرض رسائله.</p>
+          </div>
+          <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto md:items-center">
+            <select id="messageStatusFilter"
+                    class="rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+              <option class="bg-neutralDark" value="">كل الحالات</option>
+              <option class="bg-neutralDark" value="unread">غير مقروء</option>
+              <option class="bg-neutralDark" value="replied">تم الرد</option>
+              <option class="bg-neutralDark" value="archived">مؤرشف</option>
+            </select>
+            <input type="date" id="messageDateFilter"
+                   class="rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- قائمة الرسائل (Inbox) -->
+          <div class="bg-white/5 rounded-2xl p-3 max-h-[380px] overflow-y-auto">
+            <h3 class="text-xs font-semibold text-white/80 mb-2 flex items-center justify-between">
+              الرسائل الواردة
+              <span class="text-[10px] text-white/50" id="messagesCountLabel">0 رسالة</span>
+            </h3>
+            <div id="messagesList" class="space-y-1">
+              <!-- رسائل -->
+            </div>
+          </div>
+
+          <!-- محتوى الرسالة المختارة -->
+          <div class="lg:col-span-2 bg-white/5 rounded-2xl p-4 flex flex-col">
+            <div id="selectedMessageBox" class="flex-1">
+              <p class="text-xs text-white/60 mb-2">تفاصيل الرسالة</p>
+              <div id="noMessageSelected" class="text-xs text-white/50">
+                لم يتم اختيار رسالة بعد.
+              </div>
+              <div id="messageContent" class="hidden">
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <p class="text-sm font-semibold text-white" id="msgParentName">-</p>
+                    <p class="text-[11px] text-white/60" id="msgStudentInfo">-</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[11px] text-white/50" id="msgDate">-</p>
+                    <span id="msgStatusBadge"
+                          class="mt-1 inline-block px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-white/70">
+                      حالة
+                    </span>
+                  </div>
+                </div>
+                <div class="border border-white/10 rounded-xl p-3 mb-3">
+                  <p class="text-xs text-white/80" id="msgSubject">-</p>
+                  <p class="text-[11px] text-white/70 mt-2 leading-relaxed" id="msgBody">-</p>
+                </div>
+              </div>
+            </div>
+            <!-- نموذج الرد -->
+            <div class="border-t border-white/10 pt-3 mt-3">
+              <p class="text-xs text-white/70 mb-1">رد على ولي الأمر</p>
+              <textarea id="replyText" rows="3"
+                        class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                        placeholder="اكتب ردك هنا..."></textarea>
+              <div class="flex justify-between items-center mt-2">
+                <p class="text-[10px] text-white/40">* هذا نموذج واجهة فقط، اربطه بالباك إند لإرسال الرد فعلياً.</p>
+                <button id="sendReplyBtn"
+                        class="px-4 py-2 rounded-2xl bg-secondary hover:bg-secondary/80 text-[11px] font-semibold text-neutralDark flex items-center gap-1">
+                  <i class="fas fa-paper-plane text-[9px]"></i>
+                  <span>إرسال الرد</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ستايل القائمة
+    const menuItemStyle = `
+      .menu-item {
+          display: flex;
+          align-items: center;
+          padding: 14px 20px;
+          margin-bottom: 8px;
+          border-radius: 16px;
+          color: rgba(255,255,255,0.8);
+          font-weight: 500;
+          transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+          border-right: 4px solid transparent;
+          position: relative;
+          overflow: hidden;
+      }
+      .menu-item::before {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 0;
+          height: 100%;
+          width: 0;
+          background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+          transition: width 0.6s;
+      }
+      .menu-item:hover {
+          background: rgba(255,255,255,0.12);
+          color: white;
+          transform: translateX(-8px);
+          border-right-color: #3b82f6;
+      }
+      .menu-item:hover::before {
+          width: 100%;
+      }
+      .menu-item.active {
+          background: rgba(59,130,246,0.25);
+          color: white;
+          border-right-color: #3b82f6;
+      }
+      .menu-item i {
+          width: 24px;
+          margin-left: 16px;
+          transition: transform 0.3s ease;
+      }
+      .menu-item:hover i {
+          transform: scale(1.2);
+      }
+    `;
+    const style = document.createElement('style');
+    style.textContent = menuItemStyle;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.glass-effect').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          el.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translateY(0) scale(1)';
+        });
+      });
+    });
+
+    // بيانات نموذجية لأولياء الأمور
+    const parentsData = [
+      { id: 1, name: 'أحمد محمد', phone: '777000111', email: 'ahmed.parent@example.com', students: ['محمد أحمد - 10A'] },
+      { id: 2, name: 'علي صالح', phone: '777000222', email: 'ali.parent@example.com', students: ['سارة علي - 11A'] },
+      { id: 3, name: 'يوسف خالد', phone: '777000333', email: 'yousef.parent@example.com', students: ['خالد يوسف - 12A'] },
+      { id: 4, name: 'محمود سالم', phone: '777000444', email: 'mahmoud.parent@example.com', students: ['آية محمود - 10A'] }
+    ];
+
+    // رسائل نموذجية
+    const messagesData = [
+      {
+        id: 101,
+        parentId: 1,
+        subject: 'استفسار عن مستوى ابني في الرياضيات',
+        body: 'السلام عليكم، أود معرفة مستوى ابني محمد في مادة الرياضيات وهل يحتاج إلى تقوية إضافية.',
+        status: 'unread', // unread, replied, archived
+        date: '2025-11-28T09:30',
+        studentInfo: 'محمد أحمد - الصف العاشر (أ)'
+      },
+      {
+        id: 102,
+        parentId: 1,
+        subject: 'طلب مقابلة مع معلم العلوم',
+        body: 'أرغب في تحديد موعد لمقابلة معلم العلوم لمناقشة بعض النقاط.',
+        status: 'replied',
+        date: '2025-11-25T11:10',
+        studentInfo: 'محمد أحمد - الصف العاشر (أ)'
+      },
+      {
+        id: 103,
+        parentId: 2,
+        subject: 'غياب سارة عن يوم الاثنين',
+        body: 'أعلمكم بأن ابنتي سارة ستتغيب عن الدوام يوم الاثنين بسبب موعد طبي.',
+        status: 'replied',
+        date: '2025-11-26T08:00',
+        studentInfo: 'سارة علي - الصف الحادي عشر (أ)'
+      },
+      {
+        id: 104,
+        parentId: 3,
+        subject: 'ملاحظة حول الواجبات المنزلية',
+        body: 'أرى أن كمية الواجبات في الأسبوع الأخير كبيرة نوعاً ما، أرجو التخفيف قليلاً.',
+        status: 'unread',
+        date: '2025-11-27T18:20',
+        studentInfo: 'خالد يوسف - الصف الثاني عشر (أ)'
+      }
+    ];
+
+    let selectedParentId = null;
+    let selectedMessageId = null;
+
+    function renderParentsList() {
+      const list = document.getElementById('parentsList');
+      const label = document.getElementById('parentsCountLabel');
+      const search = document.getElementById('parentSearch').value.trim();
+      let filtered = [...parentsData];
+
+      if (search) {
+        filtered = filtered.filter(p =>
+          p.name.includes(search) || p.phone.includes(search)
+        );
+      }
+
+      list.innerHTML = '';
+      filtered.forEach(p => {
+        const unreadCount = messagesData.filter(m => m.parentId === p.id && m.status === 'unread').length;
+        const div = document.createElement('div');
+        div.className =
+          'flex items-center justify-between px-3 py-2 rounded-2xl cursor-pointer ' +
+          (selectedParentId === p.id ? 'bg-primary/40' : 'bg-white/5 hover:bg-white/10');
+        div.onclick = () => {
+          selectedParentId = p.id;
+          renderParentsList();
+          renderMessagesList();
+          clearSelectedMessage();
+        };
+        div.innerHTML = `
+          <div>
+            <p class="text-xs font-semibold text-white">${p.name}</p>
+            <p class="text-[10px] text-white/50">${p.students.join(' ، ')}</p>
+            <p class="text-[10px] text-white/40">هاتف: ${p.phone}</p>
+          </div>
+          <div class="text-right">
+            ${unreadCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-red-500/30 text-[10px] text-red-100"> ${unreadCount} غير مقروءة</span>` : ''}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      label.textContent = 'عدد أولياء الأمور: ' + filtered.length;
+    }
+
+    function statusBadgeClass(status) {
+      if (status === 'unread') return 'bg-red-500/30 text-red-100';
+      if (status === 'replied') return 'bg-green-500/30 text-green-100';
+      if (status === 'archived') return 'bg-white/10 text-white/60';
+      return 'bg-white/10 text-white/70';
+    }
+
+    function statusLabel(status) {
+      if (status === 'unread') return 'غير مقروء';
+      if (status === 'replied') return 'تم الرد';
+      if (status === 'archived') return 'مؤرشف';
+      return status;
+    }
+
+    function renderMessagesList() {
+      const list = document.getElementById('messagesList');
+      const label = document.getElementById('messagesCountLabel');
+      const statusFilter = document.getElementById('messageStatusFilter').value || '';
+      const dateFilter = document.getElementById('messageDateFilter').value;
+      let filtered = [...messagesData];
+
+      if (selectedParentId) {
+        filtered = filtered.filter(m => m.parentId === selectedParentId);
+      }
+
+      if (statusFilter) {
+        filtered = filtered.filter(m => m.status === statusFilter);
+      }
+      if (dateFilter) {
+        const d = new Date(dateFilter);
+        filtered = filtered.filter(m =>
+          new Date(m.date).toDateString() === d.toDateString()
+        );
+      }
+
+      filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      list.innerHTML = '';
+      filtered.forEach(m => {
+        const div = document.createElement('div');
+        div.className =
+          'px-3 py-2 rounded-2xl cursor-pointer flex flex-col border ' +
+          (selectedMessageId === m.id
+            ? 'bg-primary/30 border-primary/60'
+            : 'bg-white/5 hover:bg-white/10 border-white/10');
+        div.onclick = () => {
+          selectedMessageId = m.id;
+          renderMessagesList();
+          showMessage(m.id);
+        };
+        const parent = parentsData.find(p => p.id === m.parentId);
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold text-white">${parent ? parent.name : 'ولي أمر'}</p>
+            <span class="px-2 py-0.5 rounded-full text-[9px] ${statusBadgeClass(m.status)}">
+              ${statusLabel(m.status)}
+            </span>
+          </div>
+          <p class="text-[11px] text-white/80 mt-1 line-clamp-1">${m.subject}</p>
+          <p class="text-[10px] text-white/50 mt-1">${new Date(m.date).toLocaleString('ar-EG')}</p>
+        `;
+        list.appendChild(div);
+      });
+
+      label.textContent = filtered.length + ' رسالة';
+    }
+
+    function clearSelectedMessage() {
+      selectedMessageId = null;
+      document.getElementById('noMessageSelected').classList.remove('hidden');
+      document.getElementById('messageContent').classList.add('hidden');
+      document.getElementById('replyText').value = '';
+    }
+
+    function showMessage(id) {
+      const msg = messagesData.find(m => m.id === id);
+      if (!msg) return;
+
+      const parent = parentsData.find(p => p.id === msg.parentId);
+
+      document.getElementById('noMessageSelected').classList.add('hidden');
+      document.getElementById('messageContent').classList.remove('hidden');
+
+      document.getElementById('msgParentName').textContent = parent ? parent.name : 'ولي أمر';
+      document.getElementById('msgStudentInfo').textContent = msg.studentInfo;
+      document.getElementById('msgDate').textContent = new Date(msg.date).toLocaleString('ar-EG');
+      document.getElementById('msgSubject').textContent = msg.subject;
+      document.getElementById('msgBody').textContent = msg.body;
+
+      const badge = document.getElementById('msgStatusBadge');
+      badge.textContent = statusLabel(msg.status);
+      badge.className = 'mt-1 inline-block px-2 py-0.5 rounded-full text-[10px] ' + statusBadgeClass(msg.status);
+    }
+
+    document.getElementById('parentSearch')?.addEventListener('input', () => {
+      renderParentsList();
+    });
+
+    document.getElementById('messageStatusFilter')?.addEventListener('change', renderMessagesList);
+    document.getElementById('messageDateFilter')?.addEventListener('change', renderMessagesList);
+
+    document.getElementById('sendReplyBtn')?.addEventListener('click', () => {
+      if (!selectedMessageId) {
+        alert('يرجى اختيار رسالة أولاً.');
+        return;
+      }
+      const text = document.getElementById('replyText').value.trim();
+      if (!text) {
+        alert('يرجى كتابة نص الرد.');
+        return;
+      }
+      // هنا تضع استدعاء API لحفظ الرد وتغيير حالة الرسالة إلى replied
+      alert('تم حفظ الرد (واجهة فقط). اربط هذا الزر مع الباك إند.');
+      document.getElementById('replyText').value = '';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderParentsList();
+      renderMessagesList();
+    });
+  </script>
+</body>
+</html>

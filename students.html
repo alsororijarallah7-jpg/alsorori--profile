@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدرسة - كاملة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#3b82f6',
+                        neutralLight: '#f9fafb',
+                        neutralDark: '#020617'
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Cairo', sans-serif; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .sidebar-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-hover:hover { transform: translateX(-8px) scale(1.02); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-card { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-neutralDark via-primary to-neutralDark min-h-screen text-white overflow-x-hidden">
+    
+    <!-- Animated Background Particles -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute inset-0">
+            <div class="w-2 h-2 bg-primary/30 rounded-full animate-pulse absolute top-20 right-20"></div>
+            <div class="w-4 h-4 bg-secondary/30 rounded-full animate-pulse absolute top-1/2 left-10 animate-delay-1000"></div>
+            <div class="w-3 h-3 bg-secondary/40 rounded-full animate-bounce absolute bottom-32 right-32"></div>
+            <div class="w-6 h-6 bg-primary/30 rounded-full animate-ping absolute top-80 left-1/4 animate-delay-2000"></div>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="fixed inset-y-0 right-0 z-50 w-72 bg-neutralDark/80 backdrop-blur-xl border-l border-white/10 shadow-2xl sidebar-hover">
+        <div class="p-8">
+            <!-- Logo & Title -->
+            <div class="flex items-center space-x-3 space-x-reverse mb-10 pb-8 border-b border-white/10">
+                <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">لوحة تحكم</h1>
+                    <p class="text-white/60 text-sm">نظام إدارة المدرسة</p>
+                </div>
+            </div>
+            
+            <!-- Main Menu -->
+            <nav class="space-y-1 mb-8">
+                <a href="#dashboard" class="menu-item active">
+                    <i class="fas fa-tachometer-alt text-secondary"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="index student.html" class="menu-item">
+                    <i class="fas fa-users text-secondary"></i>
+                    <span>إدارة الطلاب</span>
+                </a>
+                <a href="teacher.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher text-secondary"></i>
+                    <span>إدارة المعلمين</span>
+                </a>
+                <a href="schedule.html" class="menu-item">
+                    <i class="fas fa-calendar-alt text-secondary"></i>
+                    <span>الجداول</span>
+                </a>
+                <a href="grades.html" class="menu-item">
+                    <i class="fas fa-chart-line text-secondary"></i>
+                    <span>الدرجات</span>
+                </a>
+            </nav>
+
+            <!-- Financial & Communication -->
+            <div class="border-t border-white/10 pt-6 mb-8">
+                <nav class="space-y-1">
+                    <a href="#finance" class="menu-item">
+                        <i class="fas fa-dollar-sign text-secondary"></i>
+                        <span>الحسابات المالية</span>
+                    </a>
+                    <a href="#news" class="menu-item">
+                        <i class="fas fa-newspaper text-secondary"></i>
+                        <span>الأخبار</span>
+                    </a>
+                    <a href="#parents" class="menu-item">
+                        <i class="fas fa-user-friends text-secondary"></i>
+                        <span>أولياء الأمور</span>
+                    </a>
+                    <a href="#messages" class="menu-item">
+                        <i class="fas fa-envelope text-secondary"></i>
+                        <span>رسائل أولياء الأمور</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Settings & Actions -->
+            <div class="border-t border-white/10 pt-6 space-y-1">
+                <a href="#settings" class="menu-item">
+                    <i class="fas fa-cog text-secondary"></i>
+                    <span>إعدادات النظام والصلاحيات</span>
+                </a>
+                <a href="#contact" class="menu-item">
+                    <i class="fas fa-phone text-secondary"></i>
+                    <span>تواصل مع المدرسة</span>
+                </a>
+                <a href="#register" class="menu-item">
+                    <i class="fas fa-user-plus text-secondary"></i>
+                    <span>تسجيل طالب جديد</span>
+                </a>
+                <a href="#logout" class="menu-item bg-primary/20 hover:bg-primary/30 border-r-4 border-primary">
+                    <i class="fas fa-sign-out-alt text-secondary"></i>
+                    <span>خروج</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="mr-72 p-10">
+        <!-- Header -->
+        <header class="glass-effect rounded-3xl p-8 mb-12 shadow-2xl floating-card">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <h1 class="text-4xl lg:text-5xl font-black bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent mb-3">
+                        لوحة التحكم الرئيسية
+                    </h1>
+                    <p class="text-xl text-white/70 font-medium">مرحباً بك في نظام إدارة المدرسة المتقدم 👋</p>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-user-circle text-white text-2xl"></i>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-white font-semibold text-lg">أحمد محمد المدير</p>
+                        <p class="text-white/60 text-sm">مدير المدرسة الثانوية</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <section id="dashboard" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-16">
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl hover:scale-105 transition-all duration-500 group">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="w-16 h-16 bg-primary/20 group-hover:bg-primary/40 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i class="fas fa-users text-secondary text-2xl group-hover:scale-110"></i>
+                    </div>
+                    <div class="w-4 h-4 bg-secondary rounded-full animate-ping"></div>
+                </div>
+                <div class="text-right">
+                    <p class="text-white/60 text-lg font-medium mb-2">عدد الطلاب الكلي</p>
+                    <p class="text-4xl font-black text-secondary mb-1">1,247</p>
+                    <p class="text-secondary font-semibold">+12 اليوم</p>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl hover:scale-105 transition-all duration-500 group">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="w-16 h-16 bg-secondary/20 group-hover:bg-secondary/40 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i class="fas fa-chalkboard-teacher text-secondary text-2xl group-hover:scale-110"></i>
+                    </div>
+                    <div class="w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+                </div>
+                <div class="text-right">
+                    <p class="text-white/60 text-lg font-medium mb-2">عدد المعلمين</p>
+                    <p class="text-4xl font-black text-secondary mb-1">89</p>
+                    <p class="text-secondary font-semibold">مستقر</p>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl hover:scale-105 transition-all duration-500 group">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="w-16 h-16 bg-secondary/20 group-hover:bg-secondary/40 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i class="fas fa-chart-line text-secondary text-2xl group-hover:scale-110"></i>
+                    </div>
+                    <div class="w-4 h-4 bg-gradient-to-r from-primary to-secondary rounded-full animate-bounce"></div>
+                </div>
+                <div class="text-right">
+                    <p class="text-white/60 text-lg font-medium mb-2">متوسط الدرجات</p>
+                    <p class="text-4xl font-black text-secondary mb-1">92.5%</p>
+                    <p class="text-secondary font-semibold">+2.3% هذا الشهر</p>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl hover:scale-105 transition-all duration-500 group">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="w-16 h-16 bg-primary/20 group-hover:bg-primary/40 rounded-2xl flex items-center justify-center transition-all duration-300">
+                        <i class="fas fa-calendar-check text-secondary text-2xl group-hover:scale-110"></i>
+                    </div>
+                    <div class="w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+                </div>
+                <div class="text-right">
+                    <p class="text-white/60 text-lg font-medium mb-2">معدل الحضور</p>
+                    <p class="text-4xl font-black text-secondary mb-1">98.2%</p>
+                    <p class="text-secondary font-semibold">ممتاز</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة إدارة الطلاب -->
+        <section id="students" class="mt-10 space-y-8">
+            <!-- العنوان والفلاتر و CRUD -->
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-3xl font-black text-white">إدارة الطلاب</h2>
+                    <p class="text-white/60 mt-1">إضافة، تعديل، حذف الطلاب مع متابعة تقاريرهم الأكاديمية.</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-3 w-full lg:w-auto">
+                    <div class="relative flex-1">
+                        <input type="text" id="studentSearch"
+                               class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-2 pr-10 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                               placeholder="ابحث باسم الطالب أو الرقم...">
+                        <i class="fas fa-search absolute right-3 top-2.5 text-white/40 text-sm"></i>
+                    </div>
+                    <select id="gradeFilter"
+                            class="rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <option class="bg-neutralDark" value="">كل الصفوف</option>
+                        <option class="bg-neutralDark" value="10">الصف العاشر</option>
+                        <option class="bg-neutralDark" value="11">الصف الحادي عشر</option>
+                        <option class="bg-neutralDark" value="12">الصف الثاني عشر</option>
+                    </select>
+                    <select id="statusFilter"
+                            class="rounded-2xl bg-white/5 border border-white/10 px-4 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                        <option class="bg-neutralDark" value="">كل الحالات</option>
+                        <option class="bg-neutralDark" value="active">منتظم</option>
+                        <option class="bg-neutralDark" value="warning">إنذار</option>
+                        <option class="bg-neutralDark" value="inactive">موقوف</option>
+                    </select>
+                    <div class="flex gap-2">
+                        <button id="addStudentBtn"
+                                class="px-4 py-2 rounded-2xl bg-secondary hover:bg-secondary/80 text-sm font-semibold flex items-center gap-2 text-neutralDark">
+                            <i class="fas fa-user-plus text-xs"></i>
+                            <span>طالب جديد</span>
+                        </button>
+                        <button id="exportBtn"
+                                class="px-4 py-2 rounded-2xl bg-primary hover:bg-primary/80 text-sm font-semibold flex items-center gap-2">
+                            <i class="fas fa-file-export text-xs"></i>
+                            <span>تصدير</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الطلاب -->
+            <div class="glass-effect rounded-3xl p-8 shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">قائمة الطلاب</h3>
+                    <span id="studentsCount" class="text-white/60 text-sm">عدد الطلاب: 0</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-right">
+                        <thead>
+                            <tr class="border-b border-white/10 text-white/60">
+                                <th class="pb-3">#</th>
+                                <th class="pb-3">اسم الطالب</th>
+                                <th class="pb-3">الرقم الأكاديمي</th>
+                                <th class="pb-3">الصف</th>
+                                <th class="pb-3">متوسط الدرجات</th>
+                                <th class="pb-3">نسبة الحضور</th>
+                                <th class="pb-3">الحالة</th>
+                                <th class="pb-3">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable" class="divide-y divide-white/5">
+                            <!-- يتم توليد الصفوف ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- بانل تقرير الطالب -->
+            <div id="studentReportPanel"
+                 class="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-end z-50 hidden">
+                <div class="w-full max-w-xl h-full bg-neutralDark/95 border-l border-white/10 p-8 overflow-y-auto">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white" id="reportStudentName">تقرير الطالب</h3>
+                            <p class="text-white/60 text-sm">ملخص الأداء الأكاديمي والحضور.</p>
+                        </div>
+                        <button onclick="closeStudentReport()"
+                                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-times text-white text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- بطاقة أساسية -->
+                    <div class="glass-effect rounded-2xl p-6 mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                                <i class="fas fa-user text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold" id="reportStudentNameCard">اسم الطالب</p>
+                                <p class="text-white/60 text-sm" id="reportGradeLabel">الصف العاشر - شعبة (أ)</p>
+                                <p class="text-white/50 text-xs mt-1" id="reportCode">الرقم الأكاديمي: STU-2025-001</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ملخص الدرجات والحضور -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="glass-effect rounded-2xl p-4">
+                            <p class="text-white/60 text-xs mb-1">متوسط الدرجات</p>
+                            <p class="text-3xl font-black text-secondary" id="reportAvg">0%</p>
+                            <p class="text-white/50 text-xs mt-1">آخر تحديث: هذا الأسبوع</p>
+                        </div>
+                        <div class="glass-effect rounded-2xl p-4">
+                            <p class="text-white/60 text-xs mb-1">نسبة الحضور</p>
+                            <p class="text-3xl font-black text-secondary" id="reportAttendance">0%</p>
+                            <p class="text-white/50 text-xs mt-1">غيابات هذا الشهر: -</p>
+                        </div>
+                    </div>
+
+                    <!-- جدول المواد (شكل ثابت كنموذج) -->
+                    <div class="glass-effect rounded-2xl p-6 mb-6">
+                        <h4 class="text-white font-semibold mb-3">تفاصيل المواد</h4>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-xs text-right">
+                                <thead>
+                                    <tr class="border-b border-white/10 text-white/60">
+                                        <th class="pb-2">المادة</th>
+                                        <th class="pb-2">أحدث اختبار</th>
+                                        <th class="pb-2">الدرجة</th>
+                                        <th class="pb-2">المعلم</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/5">
+                                    <tr>
+                                        <td class="py-2">الرياضيات</td>
+                                        <td class="py-2 text-white/70">اختبار فصلي 2</td>
+                                        <td class="py-2">
+                                            <span class="px-2 py-1 rounded-full bg-secondary/10 text-secondary font-semibold">
+                                                95%
+                                            </span>
+                                        </td>
+                                        <td class="py-2 text-white/70">أ. خالد</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2">اللغة العربية</td>
+                                        <td class="py-2 text-white/70">اختبار شهري</td>
+                                        <td class="py-2">
+                                            <span class="px-2 py-1 rounded-full bg-secondary/10 text-secondary font-semibold">
+                                                92%
+                                            </span>
+                                        </td>
+                                        <td class="py-2 text-white/70">أ. محمود</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2">الإنجليزية</td>
+                                        <td class="py-2 text-white/70">اختبار مفاجئ</td>
+                                        <td class="py-2">
+                                            <span class="px-2 py-1 rounded-full bg-secondary/10 text-secondary font-semibold">
+                                                88%
+                                            </span>
+                                        </td>
+                                        <td class="py-2 text-white/70">أ. سمية</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ملاحظات أكاديمية -->
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="text-white font-semibold mb-3">ملاحظات أكاديمية</h4>
+                        <ul class="list-disc pr-5 text-white/70 text-xs space-y-1" id="reportNotes">
+                            <li>طالب ملتزم ويحافظ على مستوى دراسي متميز.</li>
+                            <li>يُنصح بالمشاركة بشكل أكبر في المناقشات الصفية.</li>
+                            <li>لا توجد أي ملاحظات سلوكية خلال الفترة الحالية.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مودال إضافة/تعديل طالب -->
+            <div id="studentFormModal"
+                 class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+                <div class="w-full max-w-xl bg-neutralDark/95 border border-white/10 rounded-3xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 id="studentFormTitle" class="text-2xl font-bold text-white">إضافة طالب جديد</h3>
+                            <p class="text-white/60 text-sm">أدخل بيانات الطالب الأساسية.</p>
+                        </div>
+                        <button onclick="closeStudentForm()"
+                                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-times text-white text-sm"></i>
+                        </button>
+                    </div>
+
+                    <form id="studentForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">اسم الطالب</label>
+                                <input type="text" id="sf_name"
+                                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                            </div>
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">الرقم الأكاديمي</label>
+                                <input type="text" id="sf_code"
+                                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">الصف</label>
+                                <select id="sf_grade"
+                                        class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                                    <option class="bg-neutralDark" value="">اختر الصف</option>
+                                    <option class="bg-neutralDark" value="10">الصف العاشر</option>
+                                    <option class="bg-neutralDark" value="11">الصف الحادي عشر</option>
+                                    <option class="bg-neutralDark" value="12">الصف الثاني عشر</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">متوسط الدرجات</label>
+                                <input type="number" id="sf_avg"
+                                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                                       placeholder="مثال: 92.5">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">نسبة الحضور</label>
+                                <input type="number" id="sf_att"
+                                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                                       placeholder="مثال: 97">
+                            </div>
+                            <div>
+                                <label class="block text-white/70 text-xs mb-1">الحالة</label>
+                                <select id="sf_status"
+                                        class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+                                    <option class="bg-neutralDark" value="active">منتظم</option>
+                                    <option class="bg-neutralDark" value="warning">إنذار أكاديمي</option>
+                                    <option class="bg-neutralDark" value="inactive">موقوف</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-white/70 text-xs mb-1">ملاحظات</label>
+                            <textarea id="sf_notes" rows="3"
+                                      class="w-full rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"
+                                      placeholder="ملاحظات أكاديمية أو سلوكية مختصرة..."></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <p class="text-white/40 text-[11px]">* هذا النموذج واجهة فقط، اربطه بالباك إند حسب النظام عندك.</p>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="closeStudentForm()"
+                                        class="px-4 py-2 rounded-2xl bg-white/5 hover:bg-white/10 text-xs">
+                                    إلغاء
+                                </button>
+                                <button type="submit"
+                                        class="px-5 py-2 rounded-2xl bg-secondary hover:bg-secondary/80 text-xs font-semibold text-neutralDark">
+                                    حفظ
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Menu scroll + hover
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        e.preventDefault();
+                        const targetSection = document.querySelector(targetId);
+                        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                document.querySelectorAll('section[id]').forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.glass-effect').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    el.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Inline CSS for menu items
+        const menuItemStyle = `
+            .menu-item {
+                display: flex;
+                align-items: center;
+                padding: 14px 20px;
+                margin-bottom: 8px;
+                border-radius: 16px;
+                color: rgba(255,255,255,0.8);
+                font-weight: 500;
+                transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+                border-right: 4px solid transparent;
+                position: relative;
+                overflow: hidden;
+            }
+            .menu-item::before {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+                transition: width 0.6s;
+            }
+            .menu-item:hover {
+                background: rgba(255,255,255,0.12);
+                color: white;
+                transform: translateX(-8px);
+                border-right-color: #3b82f6;
+            }
+            .menu-item:hover::before {
+                width: 100%;
+            }
+            .menu-item.active {
+                background: rgba(59,130,246,0.25);
+                color: white;
+                border-right-color: #3b82f6;
+            }
+            .menu-item i {
+                width: 24px;
+                margin-left: 16px;
+                transition: transform 0.3s ease;
+            }
+            .menu-item:hover i {
+                transform: scale(1.2);
+            }
+        `;
+        const style = document.createElement('style');
+        style.textContent = menuItemStyle;
+        document.head.appendChild(style);
+
+        // ===== بيانات الطلاب + منطق الإدارة =====
+        const studentsData = [
+            {
+                id: 1,
+                name: 'محمد أحمد',
+                code: 'STU-2025-001',
+                grade: '10',
+                gradeLabel: 'الصف العاشر',
+                avg: 94.3,
+                attendance: 98,
+                status: 'active',
+                statusLabel: 'منتظم',
+                notes: [
+                    'طالب ملتزم ويحافظ على مستوى دراسي متميز.',
+                    'يُنصح بالمشاركة بشكل أكبر في مادة الإنجليزية.'
+                ]
+            },
+            {
+                id: 2,
+                name: 'سارة علي',
+                code: 'STU-2025-002',
+                grade: '11',
+                gradeLabel: 'الصف الحادي عشر',
+                avg: 89.7,
+                attendance: 96,
+                status: 'active',
+                statusLabel: 'منتظم',
+                notes: [
+                    'تحتاج إلى تنظيم الوقت بين المواد العلمية والأدبية.',
+                    'مشاركة جيدة في الحصص.'
+                ]
+            },
+            {
+                id: 3,
+                name: 'خالد يوسف',
+                code: 'STU-2025-003',
+                grade: '12',
+                gradeLabel: 'الصف الثاني عشر',
+                avg: 78.5,
+                attendance: 88,
+                status: 'warning',
+                statusLabel: 'إنذار أكاديمي',
+                notes: [
+                    'يوجد انخفاض في درجات الرياضيات والفيزياء.',
+                    'يُنصح بحضور دروس تقوية ومراجعة أسبوعية.'
+                ]
+            },
+            {
+                id: 4,
+                name: 'آية محمود',
+                code: 'STU-2025-004',
+                grade: '10',
+                gradeLabel: 'الصف العاشر',
+                avg: 91.2,
+                attendance: 97,
+                status: 'active',
+                statusLabel: 'منتظم',
+                notes: [
+                    'أداء ممتاز في جميع المواد.',
+                    'مؤهلة للمشاركة في المسابقات العلمية.'
+                ]
+            }
+        ];
+
+        function getStatusBadgeClass(status) {
+            if (status === 'active') return 'bg-primary/15 text-secondary';
+            if (status === 'warning') return 'bg-primary/30 text-secondary';
+            if (status === 'inactive') return 'bg-white/5 text-white/70';
+            return 'bg-primary/15 text-secondary';
+        }
+
+        function renderStudentsTable() {
+            const tbody = document.getElementById('studentsTable');
+            const countSpan = document.getElementById('studentsCount');
+            const search = document.getElementById('studentSearch')?.value.trim() || '';
+            const gradeFilter = document.getElementById('gradeFilter')?.value || '';
+            const statusFilter = document.getElementById('statusFilter')?.value || '';
+
+            let filtered = [...studentsData];
+
+            if (search) {
+                filtered = filtered.filter(s =>
+                    s.name.includes(search) ||
+                    s.code.includes(search)
+                );
+            }
+
+            if (gradeFilter) {
+                filtered = filtered.filter(s => s.grade === gradeFilter);
+            }
+
+            if (statusFilter) {
+                filtered = filtered.filter(s => s.status === statusFilter);
+            }
+
+            tbody.innerHTML = '';
+
+            filtered.forEach((s, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/5 transition';
+
+                tr.innerHTML = `
+                    <td class="py-3">${index + 1}</td>
+                    <td class="py-3 font-semibold">${s.name}</td>
+                    <td class="py-3 text-white/70">${s.code}</td>
+                    <td class="py-3 text-white/70">${s.gradeLabel}</td>
+                    <td class="py-3">
+                        <span class="px-3 py-1 rounded-full bg-secondary/10 text-secondary font-semibold text-xs">
+                            ${s.avg}%
+                        </span>
+                    </td>
+                    <td class="py-3">
+                        <span class="px-3 py-1 rounded-full bg-primary/20 text-secondary font-semibold text-xs">
+                            ${s.attendance}%
+                        </span>
+                    </td>
+                    <td class="py-3">
+                        <span class="px-3 py-1 rounded-full ${getStatusBadgeClass(s.status)} text-xs">
+                            ${s.statusLabel}
+                        </span>
+                    </td>
+                    <td class="py-3">
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 rounded-2xl bg-white/5 hover:bg-white/10 text-[11px]"
+                                    onclick="openStudentReport('${s.code}')">
+                                تقرير
+                            </button>
+                            <button class="px-3 py-1 rounded-2xl bg-primary/30 hover:bg-primary/50 text-[11px]"
+                                    onclick="openStudentForm('edit','${s.code}')">
+                                تعديل
+                            </button>
+                            <button class="px-3 py-1 rounded-2xl bg-white/5 hover:bg-white/10 text-[11px] text-red-300"
+                                    onclick="confirmDeleteStudent('${s.code}')">
+                                حذف
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (countSpan) {
+                countSpan.textContent = 'عدد الطلاب: ' + filtered.length;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStudentsTable();
+
+            document.getElementById('studentSearch')?.addEventListener('input', renderStudentsTable);
+            document.getElementById('gradeFilter')?.addEventListener('change', renderStudentsTable);
+            document.getElementById('statusFilter')?.addEventListener('change', renderStudentsTable);
+        });
+
+        // تقرير الطالب
+        function openStudentReport(code) {
+            const s = studentsData.find(x => x.code === code);
+            if (!s) return;
+
+            document.getElementById('reportStudentName').textContent = 'تقرير الطالب - ' + s.name;
+            document.getElementById('reportStudentNameCard').textContent = s.name;
+            document.getElementById('reportGradeLabel').textContent = s.gradeLabel;
+            document.getElementById('reportCode').textContent = 'الرقم الأكاديمي: ' + s.code;
+            document.getElementById('reportAvg').textContent = s.avg + '%';
+            document.getElementById('reportAttendance').textContent = s.attendance + '%';
+
+            const notesList = document.getElementById('reportNotes');
+            notesList.innerHTML = '';
+            (s.notes || []).forEach(n => {
+                const li = document.createElement('li');
+                li.textContent = n;
+                notesList.appendChild(li);
+            });
+
+            document.getElementById('studentReportPanel').classList.remove('hidden');
+        }
+
+        function closeStudentReport() {
+            document.getElementById('studentReportPanel').classList.add('hidden');
+        }
+
+        // إضافة / تعديل / حذف
+        let studentFormMode = 'add';
+        let currentStudentCode = null;
+
+        document.getElementById('addStudentBtn')?.addEventListener('click', () => {
+            openStudentForm('add');
+        });
+
+        function openStudentForm(mode, code = null) {
+            studentFormMode = mode;
+            currentStudentCode = code;
+
+            const modal = document.getElementById('studentFormModal');
+            const title = document.getElementById('studentFormTitle');
+            document.getElementById('studentForm').reset();
+
+            if (mode === 'add') {
+                title.textContent = 'إضافة طالب جديد';
+            } else {
+                title.textContent = 'تعديل بيانات الطالب';
+                const s = studentsData.find(x => x.code === code);
+                if (s) {
+                    document.getElementById('sf_name').value = s.name;
+                    document.getElementById('sf_code').value = s.code;
+                    document.getElementById('sf_grade').value = s.grade;
+                    document.getElementById('sf_avg').value = s.avg;
+                    document.getElementById('sf_att').value = s.attendance;
+                    document.getElementById('sf_status').value = s.status;
+                    document.getElementById('sf_notes').value = (s.notes || []).join(' - ');
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeStudentForm() {
+            document.getElementById('studentFormModal').classList.add('hidden');
+        }
+
+        document.getElementById('studentForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('sf_name').value.trim();
+            const code = document.getElementById('sf_code').value.trim();
+            const grade = document.getElementById('sf_grade').value;
+            const avg = parseFloat(document.getElementById('sf_avg').value || '0');
+            const att = parseFloat(document.getElementById('sf_att').value || '0');
+            const status = document.getElementById('sf_status').value;
+            const notesText = document.getElementById('sf_notes').value.trim();
+            const notesArr = notesText ? notesText.split('-').map(x => x.trim()).filter(Boolean) : [];
+
+            const gradeLabel =
+                grade === '10' ? 'الصف العاشر' :
+                grade === '11' ? 'الصف الحادي عشر' :
+                grade === '12' ? 'الصف الثاني عشر' :
+                'غير محدد';
+
+            const statusLabel =
+                status === 'active' ? 'منتظم' :
+                status === 'warning' ? 'إنذار أكاديمي' :
+                status === 'inactive' ? 'موقوف' :
+                'غير محدد';
+
+            if (!name || !code || !grade) {
+                alert('يرجى تعبئة الحقول الأساسية: الاسم، الرقم الأكاديمي، الصف.');
+                return;
+            }
+
+            if (studentFormMode === 'add') {
+                studentsData.push({
+                    id: studentsData.length + 1,
+                    name,
+                    code,
+                    grade,
+                    gradeLabel,
+                    avg,
+                    attendance: att,
+                    status,
+                    statusLabel,
+                    notes: notesArr
+                });
+            } else if (studentFormMode === 'edit') {
+                const idx = studentsData.findIndex(x => x.code === currentStudentCode);
+                if (idx !== -1) {
+                    studentsData[idx] = {
+                        ...studentsData[idx],
+                        name,
+                        code,
+                        grade,
+                        gradeLabel,
+                        avg,
+                        attendance: att,
+                        status,
+                        statusLabel,
+                        notes: notesArr
+                    };
+                }
+            }
+
+            closeStudentForm();
+            renderStudentsTable();
+        });
+
+        function confirmDeleteStudent(code) {
+            const s = studentsData.find(x => x.code === code);
+            if (!s) return;
+            if (confirm('هل أنت متأكد من حذف الطالب: ' + s.name + ' ؟')) {
+                const idx = studentsData.findIndex(x => x.code === code);
+                if (idx !== -1) {
+                    studentsData.splice(idx, 1);
+                    renderStudentsTable();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

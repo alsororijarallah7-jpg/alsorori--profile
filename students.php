@@ -8,10 +8,10 @@ $result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
       <?php echo mysqli_num_rows($result); ?> طالب/ـة
     </span>
   </div>
-  <div class="   overflow-x-auto">
-    <table class=" min-w-full text-xs text-right">
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-xs text-right">
       <thead>
-        <tr class="border- border-white/10 text-white/60">
+        <tr class="border-b border-white/10 text-white/60">
           <th class="py-2">#</th>
           <th class="py-2">اسم الطالب</th>
           <th class="py-2">الكود</th>
@@ -19,7 +19,7 @@ $result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
           <th class="py-2">تاريخ الإضافة</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-white/5">
+      <tbody class  ="divide-y divide-white/5">
         <?php while($row = mysqli_fetch_assoc($result)): ?>
           <tr class="hover:bg-white/5 transition">
             <td class="py-2"><?php echo $row['id']; ?></td>
