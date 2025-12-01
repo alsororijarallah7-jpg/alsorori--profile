@@ -8,10 +8,10 @@ $result = mysqli_query($conn, "SELECT * FROM students ORDER BY id DESC");
       <?php echo mysqli_num_rows($result); ?> طالب/ـة
     </span>
   </div>
-  <div class="overflow-x-auto">
-    <table class="min-w-full text-xs text-right">
+  <div class="   overflow-x-auto">
+    <table class=" min-w-full text-xs text-right">
       <thead>
-        <tr class="border-b border-white/10 text-white/60">
+        <tr class="border- border-white/10 text-white/60">
           <th class="py-2">#</th>
           <th class="py-2">اسم الطالب</th>
           <th class="py-2">الكود</th>
